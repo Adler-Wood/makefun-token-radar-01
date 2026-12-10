@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Token Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <a class="skip-link" href="#board">Skip to rankings</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="masthead-brand"><span class="brand-mark" aria-hidden="true"></span> Protocol Research</div>
+      <div class="masthead-source"><span class="status-light" aria-hidden="true"></span> DefiLlama frozen snapshot</div>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="hero-date">Data as of <time id="snapshot-date">—</time> UTC</p>
+        <h1 id="page-title">Token Launch Radar</h1>
+        <p class="hero-deck">Rank protocols with no token recorded by what a launch could be worth. Open any row to trace its valuation, evidence gaps and zero-spend research steps.</p>
+      </div>
+      <div class="hero-model">
+        <div class="hero-model-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="hero-model-label">Conditional launch value · USD</p>
+        <p class="hero-model-equation">TVL × peer multiple × adjustments</p>
+        <p class="hero-model-note">A valuation scenario, with no launch odds or promised return.</p>
+      </div>
+    </section>
+
+    <dl class="summary" aria-label="Snapshot coverage">
+      <div><dt>Official watchlist</dt><dd><strong id="stat-watchlist">—</strong><span>covered</span></dd></div>
+      <div><dt>Ranked candidates</dt><dd><strong id="stat-candidates">—</strong><span>no token recorded</span></dd></div>
+      <div><dt>Token recorded</dt><dd><strong id="stat-recorded">—</strong><span>reference universe</span></dd></div>
+      <div><dt>Snapshot universe</dt><dd><strong id="stat-universe">—</strong><span id="stat-excluded"></span></dd></div>
+    </dl>
+
+    <section class="board" id="board" tabindex="-1" aria-labelledby="board-title" aria-busy="true">
+      <div class="board-top">
+        <div class="board-heading">
+          <h2 id="board-title">Candidate rankings</h2>
+          <p id="view-description">Ranked by conditional launch value. Stress bands show alternative valuation assumptions.</p>
+        </div>
+        <div class="view-controls" role="group" aria-label="Protocol universe">
+          <button type="button" id="mode-candidate" aria-pressed="true">Candidates</button>
+          <button type="button" id="mode-recorded" aria-pressed="false">Token recorded</button>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="control search-control"><span>Search</span><input type="search" id="search" placeholder="Protocol name or symbol" spellcheck="false" autocomplete="off"></label>
+        <label class="control"><span>Category</span><select id="category-filter"><option value="">All categories</option></select></label>
+        <label class="control"><span>Chain</span><select id="chain-filter"><option value="">All chains</option></select></label>
+        <label class="control sort-control"><span>Sort by</span><select id="sort"></select></label>
+        <label class="watch-toggle"><input type="checkbox" id="watchlist-only"> <span>Watchlist only</span></label>
+      </div>
+
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Protocol results table">
+        <table id="ranked-table">
+          <caption class="visually-hidden" id="table-caption">Candidate protocols</caption>
+          <thead><tr>
+            <th scope="col" id="heading-rank">Rank</th>
+            <th scope="col">Protocol</th>
+            <th scope="col" class="numeric">TVL</th>
+            <th scope="col" class="numeric">7d TVL</th>
+            <th scope="col" class="numeric" id="heading-value">Implied value</th>
+            <th scope="col" id="heading-range">Stress range</th>
+            <th scope="col" class="detail-col"><span class="visually-hidden">Open detail</span></th>
+          </tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+        <p class="empty-state" id="empty-state" hidden>No protocols match these filters. Change the search or clear the filters.</p>
+      </div>
+      <div class="board-footer">
+        <p id="result-count" aria-live="polite"></p>
+        <div class="pagination" aria-label="Results pages">
+          <button type="button" id="clear-filters" hidden>Clear filters</button>
+          <button type="button" id="previous-page" aria-label="Previous page">‹</button>
+          <span id="page-count"></span>
+          <button type="button" id="next-page" aria-label="Next page">›</button>
+        </div>
+      </div>
+      <p id="load-error" class="empty-state" hidden>Snapshot data is missing. Run the local build and open dashboard/index.html in its output folder.</p>
+      <noscript><p class="empty-state">Enable JavaScript to use the offline dashboard.</p></noscript>
+    </section>
+
+    <details class="methodology" id="methodology">
+      <summary>Methodology and data limits</summary>
+      <ul id="methodology-notes"></ul>
+      <p class="source" id="source-text"></p>
+    </details>
+  </main>
+
+  <dialog id="protocol-dialog" aria-labelledby="detail-title">
+    <div class="drawer-bar">
+      <div id="drawer-label">Protocol detail</div>
+      <button type="button" id="close-detail" aria-label="Close protocol detail">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <article id="detail-content"></article>
+  </dialog>
+
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
